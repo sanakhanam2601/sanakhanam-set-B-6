@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CourseHub | Course Management System</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <a href="#" class="brand">
+            <span class="brand-icon">🎓</span>
+            <span>
+                <strong>CourseHub</strong>
+                <small>LEARNING MANAGEMENT</small>
+            </span>
+        </a>
+
+        <div class="side-caption">WORKSPACE</div>
+
+        <a href="#dashboard" class="nav-item active">
+            🏠 Dashboard
+        </a>
+
+        <a href="#courses" class="nav-item">
+            📚 Courses
+        </a>
+
+        <div class="sidebar-promo">
+            <div class="promo-icon">🚀</div>
+            <strong>Learning starts here!</strong>
+            <p>
+                Organise courses, manage instructors and keep all your learning programmes in one place.
+            </p>
+        </div>
+
+        <div class="side-footer">
+            COURSEHUB <span>✦</span> ADMIN
+            <br>
+            <small>Spring Boot + MySQL</small>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <!-- HEADER -->
+
+        <header class="header" id="dashboard">
+
+            <div>
+                <div class="breadcrumb">WORKSPACE / OVERVIEW</div>
+
+                <h1>Course Dashboard</h1>
+
+                <p class="subheading">
+                    Manage your courses, instructors and learning programmes effortlessly.
+                </p>
+            </div>
+
+            <div class="header-actions">
+
+                <div class="api-status">
+                    <i id="statusDot" class="status-dot pending"></i>
+                    <span id="statusText">Connecting...</span>
+                </div>
+
+                <button class="button primary" id="addBtn">
+                    ＋ Add New Course
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- STATISTICS -->
+
+        <section class="stats-grid">
+
+            <article class="stat-card stat-feature">
+                <div class="stat-label">
+                    Total courses
+                    <span class="stat-symbol">📚</span>
+                </div>
+                <div class="stat-number" id="totalCourses">0</div>
+                <div class="stat-note">Courses in your database</div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-label">
+                    Total instructors
+                    <span class="stat-symbol blue">👨‍🏫</span>
+                </div>
+                <div class="stat-number" id="totalInstructors">0</div>
+                <div class="stat-note">Unique course instructors</div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-label">
+                    Average fees
+                    <span class="stat-symbol green">💰</span>
+                </div>
+                <div class="stat-number" id="averageFees">₹0</div>
+                <div class="stat-note">Average course fee</div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-label">
+                    Total duration
+                    <span class="stat-symbol gold">⏱️</span>
+                </div>
+                <div class="stat-number" id="totalDuration">0</div>
+                <div class="stat-note">Combined course duration</div>
+            </article>
+
+        </section>
+
+
+        <!-- WELCOME BANNER -->
+
+        <section class="welcome-banner">
+
+            <div>
+                <div class="banner-kicker">
+                    LEARN · GROW · ACHIEVE
+                </div>
+
+                <h2>Build skills. Shape your future! ✨</h2>
+
+                <p>
+                    Discover, organise and manage every learning opportunity from one dashboard.
+                </p>
+            </div>
+
+            <div class="banner-emoji">
+                📖 🎯 🚀
+            </div>
+
+        </section>
+
+
+        <!-- COURSE COLLECTION -->
+
+        <section class="panel" id="courses">
+
+            <div class="panel-heading">
+
+                <div>
+                    <div class="section-kicker">COURSE MANAGEMENT</div>
+
+                    <h2>Course Collection</h2>
+
+                    <p class="panel-sub">
+                        All courses stored in your database.
+                    </p>
+                </div>
+
+                <button class="button soft" id="refreshBtn">
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+
+            <!-- SEARCH AND FILTER -->
+
+            <div class="toolbar">
+
+                <label class="search">
+                    <span>⌕</span>
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search course, code or instructor..."
+                    >
+                </label>
+
+                <select id="durationFilter">
+                    <option value="">All durations</option>
+                    <option value="short">1–3 months</option>
+                    <option value="medium">4–6 months</option>
+                    <option value="long">More than 6 months</option>
+                </select>
+
+                <select id="sortFilter">
+                    <option value="name-asc">Course A-Z</option>
+                    <option value="name-desc">Course Z-A</option>
+                    <option value="fees-asc">Fees: Low to High</option>
+                    <option value="fees-desc">Fees: High to Low</option>
+                    <option value="duration-asc">Shortest duration</option>
+                    <option value="duration-desc">Longest duration</option>
+                </select>
+
+            </div>
+
+
+            <div id="alertBox" class="alert hidden" role="status"></div>
+
+
+            <!-- COURSE TABLE -->
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>COURSE</th>
+                            <th>COURSE CODE</th>
+                            <th>INSTRUCTOR</th>
+                            <th>DURATION</th>
+                            <th>FEES</th>
+                            <th>DESCRIPTION</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="courseTableBody">
+                        <tr>
+                            <td colspan="7" class="empty">
+                                Loading courses...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div class="table-bottom">
+                <span id="recordCount">Showing 0 courses</span>
+                <span>Live data from Spring Boot API</span>
+            </div>
+
+        </section>
+
+
+        <footer>
+            CourseHub <span>✦</span>
+            Course Management System
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- ADD / EDIT MODAL -->
+
+<div class="modal-overlay hidden" id="modalOverlay">
+
+    <section class="modal" role="dialog" aria-modal="true">
+
+        <div class="modal-top">
+
+            <div>
+                <div class="section-kicker">COURSE INFORMATION</div>
+
+                <h2 id="modalTitle">Add a new course</h2>
+
+                <p class="panel-sub">
+                    Enter the course details below.
+                </p>
+            </div>
+
+            <button type="button" class="close-button" id="closeBtn">
+                ×
+            </button>
+
+        </div>
+
+
+        <form id="courseForm">
+
+            <input type="hidden" id="courseId">
+
+
+            <div class="form-grid">
+
+                <label class="field">
+                    Course name <b>*</b>
+
+                    <input
+                        type="text"
+                        id="courseName"
+                        maxlength="150"
+                        placeholder="e.g. Java Full Stack"
+                        required
+                    >
+                </label>
+
+
+                <label class="field">
+                    Course code <b>*</b>
+
+                    <input
+                        type="text"
+                        id="courseCode"
+                        maxlength="50"
+                        placeholder="e.g. JAVA101"
+                        required
+                    >
+                </label>
+
+
+                <label class="field">
+                    Duration (months) <b>*</b>
+
+                    <input
+                        type="number"
+                        id="duration"
+                        min="1"
+                        step="1"
+                        placeholder="e.g. 6"
+                        required
+                    >
+                </label>
+
+
+                <label class="field">
+                    Course fees (₹) <b>*</b>
+
+                    <input
+                        type="number"
+                        id="fees"
+                        min="0"
+                        step="0.01"
+                        placeholder="e.g. 25000"
+                        required
+                    >
+                </label>
+
+
+                <label class="field full-width">
+                    Instructor name <b>*</b>
+
+                    <input
+                        type="text"
+                        id="instructorName"
+                        maxlength="150"
+                        placeholder="Enter instructor name"
+                        required
+                    >
+                </label>
+
+
+                <label class="field full-width">
+                    Course description <b>*</b>
+
+                    <textarea
+                        id="description"
+                        maxlength="1000"
+                        rows="4"
+                        placeholder="Describe the course, its topics and learning outcomes..."
+                        required
+                    ></textarea>
+                </label>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button type="button" class="button soft" id="cancelBtn">
+                    Cancel
+                </button>
+
+                <button type="submit" class="button primary" id="saveBtn">
+                    Save Course
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
+
+
+<!-- VIEW COURSE MODAL -->
+
+<div class="modal-overlay hidden" id="viewOverlay">
+
+    <section class="modal view-modal">
+
+        <div class="modal-top">
+
+            <div>
+                <div class="section-kicker">COURSE DETAILS</div>
+                <h2>📚 Course Overview</h2>
+
+                <p class="panel-sub">
+                    Complete information about this course.
+                </p>
+            </div>
+
+            <button type="button" class="close-button" id="closeViewBtn">
+                ×
+            </button>
+
+        </div>
+
+
+        <div id="viewDetails" class="view-details"></div>
+
+
+        <div class="modal-actions">
+
+            <button type="button" class="button soft" id="closeViewAction">
+                Close
+            </button>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
